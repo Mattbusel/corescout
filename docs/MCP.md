@@ -280,3 +280,23 @@ Content-Type: application/json
 
 `GET /methods` lists everything. `GET /health` needs no token. The port is
 whatever the service was given, and is in the same endpoint file.
+
+---
+
+## A team's machines: CoreScout Team
+
+Everything above stays on one machine. An agent on a teammate's machine cannot see that
+`cargo build --release` failed here three times an hour ago. CoreScout Team
+(https://scout.tensorust.com) pools the same fingerprinted, credential-masked outcomes across
+a team's machines and serves them back as a remote MCP server: `team_before` before a build,
+test, migration or deploy; `team_failures`; shared procedures, each labelled verified (with
+its randomised trials) or seen together; and a webhook alert when an operation starts
+failing on two or more machines.
+
+```bash
+claude mcp add --transport http corescout-team https://scout.tensorust.com/api/scout/mcp --header "Authorization: Bearer $CORESCOUT_TEAM_KEY"
+```
+
+The hosted service uses the fingerprint and redaction rules of `corescout-agent-observation`,
+so an operation has the same identity there as here. It is optional: nothing on this
+machine changes without it. There is a free plan for two machines.
