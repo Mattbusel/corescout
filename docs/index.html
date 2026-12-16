@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreScout: Your AI forgets. Your machine remembers.</title>
+<meta name="description" content="Local-first memory of what actually happened on your machine, for every AI tool you use, that keeps &#x27;seen together&#x27; apart from &#x27;verified&#x27; and only calls something a cause after a coin-flip trial. MCP server, desktop app, Rust.">
+<meta name="keywords" content="AI memory, MCP server, Claude Code memory, agent memory, causal inference, local-first, developer tools, Rust">
+<link rel="canonical" href="https://mattbusel.github.io/corescout/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mattbusel.github.io/corescout/"><meta property="og:site_name" content="CoreScout">
+<meta property="og:title" content="CoreScout: Your AI forgets. Your machine remembers."><meta property="og:description" content="It has watched 72,000+ AI tool actions on one machine and still calls only coin-flip-tested claims causes. Local-first memory for Claude Code, Cursor and any MCP client.">
+<meta property="og:image" content="https://mattbusel.github.io/corescout/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CoreScout: Your AI forgets. Your machine remembers."><meta name="twitter:description" content="It has watched 72,000+ AI tool actions on one machine and still calls only coin-flip-tested claims causes. Local-first memory for Claude Code, Cursor and any MCP client."><meta name="twitter:image" content="https://mattbusel.github.io/corescout/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CoreScout", "description": "Local-first memory of what actually happened on your machine, for every AI tool you use, that keeps 'seen together' apart from 'verified' and only calls something a cause after a coin-flip trial. MCP server, desktop app, Rust.", "url": "https://mattbusel.github.io/corescout/", "codeRepository": "https://github.com/Mattbusel/corescout", "programmingLanguage": "Rust", "license": "https://opensource.org/licenses/MIT", "keywords": "AI memory, MCP server, Claude Code memory, agent memory, causal inference, local-first, developer tools, Rust", "image": "https://mattbusel.github.io/corescout/og.png", "author": {"@type": "Person", "name": "Matthew Busel", "url": "https://github.com/Mattbusel"}, "publisher": {"@type": "Organization", "name": "Tensorust LLC", "url": "https://tensorust.com"}, "targetProduct": {"@type": "SoftwareApplication", "name": "CoreScout", "applicationCategory": "DeveloperApplication", "downloadUrl": "https://crates.io/crates/corescout-core", "operatingSystem": "Windows, macOS, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2366d9e8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0b0d;--bg2:#101215;--bg3:#15181c;--text:#ebe9e4;--muted:#8d929c;--faint:#5a5f69;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--accent:#66d9e8;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"Cascadia Code",monospace;--serif:"Instrument Serif",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:3px}a:hover{text-decoration-color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg3);padding:.1em .35em;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,11,13,.86);backdrop-filter:blur(10px);z-index:10}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}.brand i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--text)}
+.hero{padding:84px 0 40px}.kicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+.hero h1{font:400 clamp(40px,6.4vw,74px)/1.03 var(--serif);font-style:italic;letter-spacing:-.02em;margin:0 0 22px;max-width:17ch}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:0 0 30px}
+.install{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:14px;max-width:760px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{background:none;border:1px solid transparent;color:var(--muted);font:500 13px var(--sans);padding:5px 10px;border-radius:6px;cursor:pointer}.tabs button.on{border-color:var(--line2);color:var(--text)}
+.line{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.line code{background:none;padding:0;flex:1;overflow-x:auto;white-space:nowrap;font-size:14px}
+.copy{background:var(--text);color:var(--bg);border:0;border-radius:6px;font:600 13px var(--sans);padding:6px 12px;cursor:pointer}
+.then{font-size:13px;color:var(--faint);margin-top:10px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line2);border-radius:12px;margin:34px 0 26px;overflow:hidden}
+.proof a{padding:18px 18px;text-decoration:none;border-left:1px solid var(--line)}.proof a:first-child{border-left:0}.proof a:hover{background:var(--bg2)}
+.proof b{display:block;font:400 34px/1.1 var(--serif);font-style:italic;color:var(--accent)}.proof span{font-size:13px;color:var(--muted)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;border:1px solid var(--line2);color:var(--text);font:500 14px var(--sans);padding:10px 16px;border-radius:8px;text-decoration:none}.btn.primary{background:var(--text);color:var(--bg)}
+section.band{padding:64px 0;border-top:1px solid var(--line)}section.band h2{font:400 34px/1.15 var(--serif);font-style:italic;margin:0 0 26px}
+.manifesto p{font:400 clamp(28px,4vw,44px)/1.15 var(--serif);font-style:italic;margin:0 0 16px;max-width:24ch}.manifesto p em{color:var(--accent)}.manifesto p.small{font:17px/1.6 var(--sans);font-style:normal;color:var(--muted);max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;border-top:1px solid var(--line)}
+.cards>div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}.cards .n{font:500 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em}.cards h3{font-size:17px;margin:6px 0}.cards p{margin:0;color:var(--muted);font-size:15px}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}ul.plain li b{color:var(--text)}
+.paid{border:1px solid var(--line2);border-radius:12px;padding:26px;background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:26px}.paid h3{margin:0 0 8px;font-size:15px}.paid p{margin:0 0 12px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--faint);font-size:13px}footer a{color:var(--muted)}
+@media(max-width:700px){nav{display:none}.paid{grid-template-columns:1fr}.proof a{border-left:0;border-top:1px solid var(--line)}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./"><i></i>CoreScout</a><nav><a href="#done">Already done</a><a href="#next">Where this goes</a><a href="https://github.com/Mattbusel/corescout">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">corescout · machine memory for ai</div>
+<h1>Your AI forgets. Your machine remembers.</h1>
+<p class="lede">Your AI starts every session from zero and rediscovers the same failures. CoreScout records what actually happened on the machine, every command, exit code and outcome, and tells the next AI before it repeats a mistake. It keeps "seen together" apart from "verified": only a randomized trial can make something a cause.</p>
+<div class="install" role="group" aria-label="Install"><div class="tabs"><button class="on" data-cmd="https://github.com/Mattbusel/corescout/releases/latest">Windows</button><button class="" data-cmd="cargo install corescout-cli corescout-service corescout-mcp">Cargo</button></div>
+<div class="line"><code id="cmd">https://github.com/Mattbusel/corescout/releases/latest</code><button class="copy" id="copy" aria-label="Copy install command">Copy</button></div>
+<div class="then">Windows desktop app, macOS and Linux tarballs · no account, no server, no telemetry · MCP for Claude Code, Claude Desktop, Cursor and any MCP client</div></div>
+<div class="proof"><a href="https://github.com/Mattbusel/corescout"><b>72,000+</b><span>AI tool actions observed on one machine</span></a><a href="https://github.com/Mattbusel/corescout"><b>100 days</b><span>of learning on that machine</span></a><a href="https://github.com/Mattbusel/corescout/blob/master/docs/SCIENCE.md"><b>0</b><span>claims called causes without a randomized trial</span></a><a href="https://crates.io/crates/corescout-core"><b>1,043</b><span>crates.io downloads of corescout-core</span></a></div>
+<div class="ctas"><a class="btn primary" href="https://github.com/Mattbusel/corescout/releases/latest">Download</a><a class="btn" href="https://github.com/Mattbusel/corescout">Star on GitHub</a><a class="btn" href="https://scout.tensorust.com">CoreScout Team</a></div>
+</section>
+<section class="band manifesto"><p>Most of what your AI "learned"<br><em>is a correlation.</em></p><p class="small">CoreScout observes instead of being told, and labels what it has verified separately from what it has only seen together. That honesty is the product.</p></section>
+<section class="band" id="done"><h2>Already done.</h2><div class="cards"><div><div class="n">Scale</div><h3>72,000 AI actions, one machine.</h3><p>Every tool call, command and outcome from AI tools, observed over 100 days and counted, not summarized.</p></div><div><div class="n">Science</div><h3>Causes are earned by coin flip.</h3><p>Only trials it decided by randomized assignment can support a causal claim. Everything else stays labeled "seen together".</p></div><div><div class="n">Reach</div><h3>Every AI tool, one memory.</h3><p>An MCP server lets Claude Code, Claude Desktop, Cursor and others ask what happened before they act.</p></div></div></section>
+<section class="band" id="pro"><h2>One memory for the whole team.</h2><div class="paid"><div><h3>Open source: your machine</h3><p>Local-first observation, verification and the MCP server. Free, no account.</p></div><div><h3>CoreScout Team</h3><p>Shared operational memory across a team's AI coding agents: how a build, test or deploy went on teammates' machines before you run it.</p><a class="btn primary" href="https://scout.tensorust.com">See CoreScout Team</a></div></div></section>
+<section class="band" id="next"><h2>Where this goes.</h2><ul class="plain"><li><b>Machines that know themselves.</b> Built so every computer accumulates verified knowledge about how work succeeds on it.</li><li><b>Agents that inherit experience.</b> Where this goes: the next AI starts where the last one finished, with evidence attached.</li></ul></section>
+</main>
+<footer><div class="wrap">CoreScout is open source (MIT or Apache-2.0) and built by <a href="https://tensorust.com">Tensorust LLC</a>. Numbers above were read from their linked public sources on Dec 16 2026. <a href="https://github.com/Mattbusel/corescout">Source</a></div></footer>
+<script>
+const T=document.querySelectorAll('.tabs button'),C=document.getElementById('cmd');T.forEach(b=>b.onclick=()=>{T.forEach(x=>x.classList.remove('on'));b.classList.add('on');C.textContent=b.dataset.cmd});
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(C.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select + copy'}setTimeout(()=>e.target.textContent='Copy',1600)};
+</script>
+</body></html>

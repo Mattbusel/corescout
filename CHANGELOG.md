@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: new project site at https://mattbusel.github.io/corescout/ ("Your AI forgets. Your machine remembers."), with install box, linked proof numbers and structured data; new social preview card.
+
 ## 1.4.0 (2026-11-15)
 
 - `corescout report` and `corescout gate` read OpenAI Codex and Gemini CLI sessions as
