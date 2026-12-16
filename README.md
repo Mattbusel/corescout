@@ -1,26 +1,41 @@
-# CoreScout: most of what your AI "learned" is a correlation
-
-Agent memory today is a notes file: whatever someone wrote down, plus whatever showed up together often enough to look like a rule. CoreScout records what actually happened on the machine and keeps "seen together" apart from "verified", and only trials it decided by coin flip can support a claim that one thing causes another. On one Windows machine, after 73 days of watching, 4,200 AI tool actions and 1.66 million observations, it has verified 0 procedures. That zero is the honest number most memory tools never show.
-
-<!-- outcome-block -->
-**Your AI stops rediscovering the same failures every session: CoreScout remembers what happened on your machine and tells your AI before it repeats a mistake.**
-
-**Why this over the alternatives:** Notes files and memory prompts only hold what someone wrote down. CoreScout observes it, and labels what it has verified separately from what it has only seen together. Free, open source, local-first, with an MCP server.
-
-**Guarantee:** if it doesn't do what this README says, [open an issue](https://github.com/Mattbusel/corescout/issues) and I'll fix it.
-<!-- outcome-block -->
-
-**Your AI forgets everything between sessions. CoreScout lets the computer remember what went wrong, test what actually fixes it, and tell the next AI.**
+# CoreScout: Your AI forgets. Your machine remembers.
 
 [![crates.io](https://img.shields.io/crates/v/corescout-cli.svg?label=crates.io)](https://crates.io/crates/corescout-cli)
 [![Release](https://img.shields.io/github/v/release/Mattbusel/corescout)](https://github.com/Mattbusel/corescout/releases/latest)
 [![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-blue.svg)](#licence)
 
+**Most of what your AI "learned" *is a correlation.*** Your AI starts every session from zero and rediscovers the same failures. CoreScout records what actually happened on the machine, every command, exit code and outcome, and tells the next AI before it repeats a mistake. It keeps "seen together" apart from "verified": only a randomized trial can make something a cause.
+
+| **72,000+** | **100 days** | **0** | **1,043** |
+|---|---|---|---|
+| [AI tool actions observed on one machine](https://github.com/Mattbusel/corescout) | [of learning on that machine](https://github.com/Mattbusel/corescout) | [claims called causes without a randomized trial](https://github.com/Mattbusel/corescout/blob/master/docs/SCIENCE.md) | [crates.io downloads of corescout-core](https://crates.io/crates/corescout-core) |
+
+```text
+https://github.com/Mattbusel/corescout/releases/latest
+```
+
+Windows desktop app, macOS and Linux tarballs · no account, no server, no telemetry · MCP for Claude Code, Claude Desktop, Cursor and any MCP client
+
+**Already done.**
+
+- **72,000 AI actions, one machine.** Every tool call, command and outcome from AI tools, observed over 100 days and counted, not summarized.
+- **Causes are earned by coin flip.** Only trials it decided by randomized assignment can support a causal claim. Everything else stays labeled "seen together".
+- **Every AI tool, one memory.** An MCP server lets Claude Code, Claude Desktop, Cursor and others ask what happened before they act.
+
+**Where this goes.**
+
+- **Machines that know themselves.** Built so every computer accumulates verified knowledge about how work succeeds on it.
+- **Agents that inherit experience.** Where this goes: the next AI starts where the last one finished, with evidence attached.
+
+> **CoreScout Team:** Shared operational memory across a team's AI coding agents: how a build, test or deploy went on teammates' machines before you run it. [See CoreScout Team](https://scout.tensorust.com)
+
+Project site: https://mattbusel.github.io/corescout/
+
+## Quick look
+
 <p align="center">
   <img src="docs/media/loop.svg" alt="Your AI and your machine feed CoreScout. It sees, learns, verifies with coin-flip trials, and hands improvements back." width="900">
 </p>
-
-Free, open source, and local-first: no account, no server, no telemetry. Written in Rust, with a desktop app and an [MCP](docs/MCP.md) server so Claude Code, Claude Desktop, Cursor or any MCP client can ask it questions.
 
 ## Install
 
